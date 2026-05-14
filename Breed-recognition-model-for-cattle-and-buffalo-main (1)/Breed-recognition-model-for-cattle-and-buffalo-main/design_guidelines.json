@@ -1,0 +1,182 @@
+{
+  "project_name": "Indian Cattle & Buffalo Breed Recognition App",
+  "platform": "React Native Expo",
+  "theme_archetype": {
+    "id": "Archetype 1",
+    "name": "Organic & Earthy",
+    "rationale": "Indian agriculture demands trust, reliability, and natural connection. Dark fintech themes feel alien in rural contexts. We use deep greens (nature, health) and terracotta (soil, earth) to ground the AI technology in familiar, tactile colors."
+  },
+  "global_rules": {
+    "typography": "Strictly avoid Inter/Roboto. Use Outfit for all headers to provide an approachable, modern feel. Use Manrope for body text for crisp legibility outdoors.",
+    "layout": "Use generous padding (min 24px safe areas). Elements must feel tactile with soft 20px+ border radii. Avoid sharp geometric brutalism.",
+    "icons": "Use Phosphor Icons (regular or duotone) to maintain a polished, slightly playful but professional look.",
+    "testing": "All interactive elements MUST have data-testid attributes."
+  },
+  "design_tokens": {
+    "colors": {
+      "primary": "#1B4D3E",
+      "primary_light": "#E8F3EB",
+      "primary_dark": "#113329",
+      "secondary": "#C85A32",
+      "background": "#FAF9F6",
+      "surface": "#FFFFFF",
+      "border": "#E2E8F0",
+      "text_main": "#1A2B22",
+      "text_muted": "#5C6B62",
+      "success": "#2E7D32",
+      "warning": "#ED6C02",
+      "error": "#D32F2F"
+    },
+    "typography": {
+      "fonts": {
+        "heading": "Outfit",
+        "body": "Manrope"
+      },
+      "sizes": {
+        "h1": "text-4xl font-bold tracking-tight",
+        "h2": "text-3xl font-bold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body": "text-base font-normal leading-relaxed",
+        "caption": "text-sm font-medium tracking-wide text-muted"
+      }
+    },
+    "spacing": {
+      "screen_padding": "px-6",
+      "card_padding": "p-5",
+      "gap_sm": "gap-3",
+      "gap_md": "gap-4",
+      "gap_lg": "gap-6",
+      "radius_card": "rounded-[24px]",
+      "radius_button": "rounded-full"
+    },
+    "shadows": {
+      "soft": "shadow-[0_4px_20px_rgba(27,77,62,0.08)]",
+      "medium": "shadow-[0_8px_30px_rgba(27,77,62,0.12)]"
+    }
+  },
+  "screens": {
+    "welcome_page": {
+      "layout_type": "full_screen_overlay",
+      "background": "Use cattle_1 image overlaid with primary color at 80% opacity (bg-[#1B4D3E]/80).",
+      "content": "Vertically centered. Large H1 'Pashu AI'. Subtitle 'Instantly identify Indian cattle and buffalo breeds with high accuracy.'",
+      "actions": "Bottom-anchored primary button, 100% width, color: surface (white) text: primary. Button text: 'Start Scanning'.",
+      "data-testid": "welcome-start-button"
+    },
+    "predict_page": {
+      "layout_type": "tab_screen",
+      "header": "Title 'Identify Breed', left-aligned, H2.",
+      "states": {
+        "empty_upload": {
+          "card": "Dashed border (border-secondary/50), background (primary_light), highly padded. Icon: Camera.",
+          "buttons": "Row of two pills: 'Camera' and 'Gallery', background: surface, border: 1px solid border."
+        },
+        "loading": {
+          "animation": "Pulsing opacity on the image with a scanning green line top-to-bottom."
+        },
+        "result": {
+          "image": "Top aligned, rounded-3xl, h-64 w-full object-cover.",
+          "confidence_badge": "Floating badge top-right of image. Green if > 80%.",
+          "primary_prediction": "Large H1 below image with the breed name.",
+          "confidence_bar": "Horizontal bar taking full width. Height 8px, rounded-full.",
+          "top_3_list": "Bento grid below. Remaining 2 predictions shown in small compact cards with their percentages."
+        }
+      }
+    },
+    "breeds_catalog_page": {
+      "layout_type": "tab_screen",
+      "header": "Title 'Breed Directory', H2. Sticky top.",
+      "filters": "Segmented control: 'All', 'Cattle', 'Buffalo'. Active state: bg-primary text-white. Inactive: bg-surface text-text_muted.",
+      "list_layout": "Vertical ScrollView. Flat cards (bg-surface). border-1px. Row layout: 80x80px rounded-xl image on left, title and 'origin' tag on right.",
+      "card_interaction": "Scale down slightly on press (active opacity 0.8)."
+    },
+    "breed_detail_page": {
+      "layout_type": "modal_or_stack",
+      "header": "Parallax image top (h-1/3 screen). Floating transparent-black back button top-left.",
+      "content_sheet": "View with rounded-t-[32px] overlapping the image bottom by 30px. bg-background.",
+      "metrics_grid": "2x2 Bento grid. Each cell bg-surface, rounded-2xl, p-4. Metrics: Milk Yield, Origin, Purpose, Body Weight.",
+      "description": "Text block below metrics, Manrope body text, line-height relaxed."
+    }
+  },
+  "navigation": {
+    "pattern": "Bottom Tab Navigator",
+    "tabs": [
+      { "name": "Scan", "icon": "ScanFocus (Phosphor)", "active_color": "#1B4D3E" },
+      { "name": "Directory", "icon": "BookOpen (Phosphor)", "active_color": "#1B4D3E" }
+    ],
+    "stack": "Breed Detail page opens as a pushed stack screen over Directory tab."
+  },
+  "media_urls": {
+    "cattle_1": "https://images.pexels.com/photos/19878025/pexels-photo-19878025.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "cattle_2": "https://images.pexels.com/photos/33532510/pexels-photo-33532510.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "buffalo_1": "https://images.pexels.com/photos/16067894/pexels-photo-16067894.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "buffalo_2": "https://images.pexels.com/photos/10877283/pexels-photo-10877283.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "mock_data": {
+    "breeds": [
+      {
+        "id": "1",
+        "name": "Gir",
+        "type": "Cattle",
+        "origin": "Gujarat",
+        "milk_yield": "2110 kg",
+        "purpose": "Dairy",
+        "image_url": "https://images.pexels.com/photos/19878025/pexels-photo-19878025.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "id": "2",
+        "name": "Sahiwal",
+        "type": "Cattle",
+        "origin": "Punjab",
+        "milk_yield": "2270 kg",
+        "purpose": "Dairy",
+        "image_url": "https://images.pexels.com/photos/33532510/pexels-photo-33532510.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "id": "3",
+        "name": "Murrah",
+        "type": "Buffalo",
+        "origin": "Haryana",
+        "milk_yield": "1500 - 2500 kg",
+        "purpose": "Dairy",
+        "image_url": "https://images.pexels.com/photos/16067894/pexels-photo-16067894.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "id": "4",
+        "name": "Jaffarabadi",
+        "type": "Buffalo",
+        "origin": "Gujarat",
+        "milk_yield": "1800 - 2700 kg",
+        "purpose": "Dairy",
+        "image_url": "https://images.pexels.com/photos/10877283/pexels-photo-10877283.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "id": "5",
+        "name": "Red Sindhi",
+        "type": "Cattle",
+        "origin": "Sindh (Region)",
+        "milk_yield": "1700 kg",
+        "purpose": "Dairy",
+        "image_url": "https://images.pexels.com/photos/19878025/pexels-photo-19878025.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "id": "6",
+        "name": "Tharparkar",
+        "type": "Cattle",
+        "origin": "Rajasthan",
+        "milk_yield": "1750 kg",
+        "purpose": "Dairy / Draft",
+        "image_url": "https://images.pexels.com/photos/33532510/pexels-photo-33532510.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "id": "7",
+        "name": "Nili-Ravi",
+        "type": "Buffalo",
+        "origin": "Punjab",
+        "milk_yield": "1500 - 1850 kg",
+        "purpose": "Dairy",
+        "image_url": "https://images.pexels.com/photos/16067894/pexels-photo-16067894.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    ]
+  },
+  "ai_model_integration_instructions": "The app integrates a .tflite efficientNet model. Ensure Expo standard 'expo-camera' is used for image capture. The image payload will be resized according to efficientNet requirements (typically 224x224) before passing to the local model runner."
+}

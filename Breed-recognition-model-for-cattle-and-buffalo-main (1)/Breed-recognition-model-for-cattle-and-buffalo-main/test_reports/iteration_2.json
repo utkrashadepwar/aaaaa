@@ -1,0 +1,32 @@
+{
+  "summary": "Verified OOD (out-of-distribution) detection feature end-to-end. Backend: 12/12 pytest tests pass — new fields is_recognized/confidence_level/top_margin are present on /api/predict and correctly typed; margin equals top1-top2; real Pexels cattle and solid-color images both return is_recognized=false, confidence_level='low' with the current placeholder-label model (matches spec: conservative OOD is intentional). Non-image still 400, existing /api/health, /api/breeds (+filters), /api/breeds/{id}, and 404 all still pass. Frontend (mobile viewport 390x844, mocked /api/predict): scan screen correctly branches on is_recognized — when false, renders scan-not-recognized card with alert icon, 'Not a Cattle or Buffalo' title, explanation, 'TOP MATCH CONFIDENCE' hint box (showing 11.0% — too low to be reliable), and scan-try-again-btn; preview badge is ORANGE with alert-icon + 'Unrecognized' text; scan-result card is correctly hidden. When is_recognized=true, scan-result renders with Gir label, green 87.0% check-badge, ConfidenceBar, scan-breed-detail-btn (deep-linkable to /breed/gir), Other Matches list, and scan-again-btn; scan-not-recognized is hidden.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": [
+      {"component": "global styles", "issue": "Pre-existing non-blocking deprecations: 'shadow*' style props (use boxShadow), props.pointerEvents (use style.pointerEvents), expo-image-picker MediaTypeOptions deprecated. No functional impact."}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_breed_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "None blocking. All acceptance criteria in review_request met."
+  ],
+  "critical_code_review_comments": [
+    "predictor.py cleanly encapsulates OOD thresholds (LOW_CONF_THRESHOLD=0.25, MARGIN_THRESHOLD=0.04, HIGH_CONF_THRESHOLD=0.60) as class constants and derives confidence_level consistently.",
+    "PredictResponse Pydantic model enforces the new fields on the API contract — good.",
+    "scan.tsx conditionals are mutually exclusive (is_recognized vs !is_recognized) for both badge and main card; Text wrapping, testIDs, StyleSheet, EXPO_PUBLIC_BACKEND_URL all correct.",
+    "Minor: test_breed_api.py TestPredict.test_predict_with_jpeg checks 'ascending/descending' ordering and new OOD invariants; extended coverage added for OOD cattle + noise paths."
+  ],
+  "updated_files": ["/app/backend/tests/test_breed_api.py (added OOD field assertions + new test cases)"],
+  "success_rate": {"backend": "100% (12/12)", "frontend": "100% (both is_recognized=true and false branches verified via fetch mock)"},
+  "seed_data_creation": "None. /tmp/cow.jpg (Pexels cattle) reused; solid-color PIL image generated inline.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Mocked /api/predict in-browser via window.fetch override to validate frontend happy-path (is_recognized=true) because current placeholder labels always trip OOD. Also used expect_file_chooser + set_input_files to drive expo-image-picker gallery on web. IMPORTANT: if scan.tsx is modified, restart Expo (`sudo supervisorctl restart expo`) and wait ~60-90s for bundler to rebuild — stale bundle once made the UI render wrong branch during this iteration but was resolved after restart.",
+  "rca_of_issue": "Initial transient mismatch (scan-not-recognized not rendering for is_recognized=false) was caused by the Expo Metro web bundle not reflecting the latest scan.tsx edits until the expo service was restarted. After `sudo supervisorctl restart expo` + bundler rebuild, both conditional branches rendered as specified and all assertions passed. No code fix needed; this is a dev-server caching behavior, not a product bug."
+}
